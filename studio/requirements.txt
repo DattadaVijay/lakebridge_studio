@@ -1,0 +1,7 @@
+streamlit
+pyodbc
+pandas
+networkx
+plotly
+pyyaml
+requests

@@ -1,0 +1,411 @@
+{
+   "inventory" : [
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "NVARCHAR" : 3
+         },
+         "lineCount" : 10,
+         "name" : "dbo_customers.sql",
+         "objectRel" : [
+            {
+               "action" : "create",
+               "count" : 1,
+               "object" : "dbo.customers"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "TABLE_DDL"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "dbo_customers.sql",
+         "statementCount" : 1
+      },
+      {
+         "complexityLevel" : "LOW",
+         "lineCount" : 9,
+         "name" : "dbo_order_items.sql",
+         "objectRel" : [
+            {
+               "action" : "create",
+               "count" : 1,
+               "object" : "dbo.order_items"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "TABLE_DDL"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "dbo_order_items.sql",
+         "statementCount" : 1
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "NVARCHAR" : 1
+         },
+         "lineCount" : 8,
+         "name" : "dbo_orders.sql",
+         "objectRel" : [
+            {
+               "action" : "create",
+               "count" : 1,
+               "object" : "dbo.orders"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "TABLE_DDL"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "dbo_orders.sql",
+         "statementCount" : 1
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "NVARCHAR" : 2
+         },
+         "lineCount" : 9,
+         "name" : "dbo_products.sql",
+         "objectRel" : [
+            {
+               "action" : "create",
+               "count" : 1,
+               "object" : "dbo.products"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "TABLE_DDL"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "dbo_products.sql",
+         "statementCount" : 1
+      },
+      {
+         "complexityLevel" : "LOW",
+         "lineCount" : 9,
+         "name" : "dbo_sales_daily.sql",
+         "objectRel" : [
+            {
+               "action" : "create",
+               "count" : 1,
+               "object" : "dbo.sales_daily"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "TABLE_DDL"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "dbo_sales_daily.sql",
+         "statementCount" : 1
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "COUNT" : 1,
+            "DATEDIFF" : 1,
+            "GETDATE" : 1,
+            "ISNULL" : 1,
+            "MAX" : 2,
+            "RANK" : 1,
+            "SUM" : 1,
+            "TOP" : 1
+         },
+         "lineCount" : 27,
+         "name" : "dbo_usp_GetCustomerOrderSummary.sql",
+         "objectRel" : [
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "customer_stats"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.customers"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.order_items"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.orders"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "ref.regions"
+            }
+         ],
+         "procAndFunctionCount" : 1,
+         "scriptCategories" : [
+            "CREATE_PROCEDURE",
+            "CTE_TABLE",
+            "UNKNOWN"
+         ],
+         "scriptType" : "ETL",
+         "sourceFile" : "dbo_usp_GetCustomerOrderSummary.sql",
+         "statementCount" : 3
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "CAST" : 1,
+            "COUNT" : 1,
+            "DATEADD" : 1,
+            "FORMAT" : 1,
+            "GETDATE" : 2,
+            "ISNULL" : 4,
+            "NULLIF" : 1,
+            "NVARCHAR" : 1,
+            "RANK" : 1,
+            "SUM" : 3
+         },
+         "lineCount" : 42,
+         "name" : "dbo_usp_GetProductPerformance.sql",
+         "objectRel" : [
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.order_items"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.orders"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.products"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "product_sales"
+            }
+         ],
+         "procAndFunctionCount" : 1,
+         "scriptCategories" : [
+            "CREATE_PROCEDURE",
+            "CTE_TABLE",
+            "IF_START",
+            "UNKNOWN",
+            "VAR_ASSIGNMENT"
+         ],
+         "scriptType" : "ETL",
+         "sourceFile" : "dbo_usp_GetProductPerformance.sql",
+         "statementCount" : 7
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "CAST" : 1,
+            "COUNT" : 1,
+            "DATEADD" : 1,
+            "ERROR_MESSAGE" : 1,
+            "GETDATE" : 2,
+            "NVARCHAR" : 1,
+            "RAISERROR" : 1,
+            "SUM" : 2,
+            "USING" : 1
+         },
+         "lineCount" : 45,
+         "name" : "dbo_usp_TransformDailySales.sql",
+         "objectRel" : [
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.customers"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.order_items"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.orders"
+            },
+            {
+               "action" : "write",
+               "count" : 2,
+               "object" : "dbo.sales_daily"
+            }
+         ],
+         "procAndFunctionCount" : 1,
+         "scriptCategories" : [
+            "CREATE_PROCEDURE",
+            "DELETE",
+            "IF_START",
+            "INSERT",
+            "MERGE",
+            "RAISERROR",
+            "UNKNOWN",
+            "UPDATE",
+            "VAR_ASSIGNMENT",
+            "VAR_DECLARE"
+         ],
+         "scriptType" : "ETL",
+         "sourceFile" : "dbo_usp_TransformDailySales.sql",
+         "statementCount" : 12
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "AVG" : 1,
+            "COUNT" : 1,
+            "DATEDIFF" : 1,
+            "MAX" : 2,
+            "MIN" : 2,
+            "SUM" : 1
+         },
+         "lineCount" : 17,
+         "name" : "dbo_vw_CustomerLifetimeValue.sql",
+         "objectRel" : [
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.customers"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.order_items"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.orders"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "ref.regions"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "CREATE_VIEW"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "dbo_vw_CustomerLifetimeValue.sql",
+         "statementCount" : 1
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "COUNT" : 1,
+            "MONTH" : 2,
+            "SUM" : 2,
+            "YEAR" : 2
+         },
+         "lineCount" : 15,
+         "name" : "dbo_vw_SalesByRegion.sql",
+         "objectRel" : [
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.customers"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.order_items"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.orders"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "dbo.products"
+            },
+            {
+               "action" : "read",
+               "count" : 1,
+               "object" : "ref.regions"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "CREATE_VIEW"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "dbo_vw_SalesByRegion.sql",
+         "statementCount" : 1
+      },
+      {
+         "complexityLevel" : "LOW",
+         "functionCall" : {
+            "NVARCHAR" : 2
+         },
+         "lineCount" : 6,
+         "name" : "ref_regions.sql",
+         "objectRel" : [
+            {
+               "action" : "create",
+               "count" : 1,
+               "object" : "ref.regions"
+            }
+         ],
+         "procAndFunctionCount" : 0,
+         "scriptCategories" : [
+            "TABLE_DDL"
+         ],
+         "scriptType" : "SQL",
+         "sourceFile" : "ref_regions.sql",
+         "statementCount" : 1
+      }
+   ],
+   "object_lineage" : [
+      {
+         "reads" : [
+            "dbo_usp_TransformDailySales.sql"
+         ],
+         "target" : "dbo.customers"
+      },
+      {
+         "reads" : [
+            "dbo_usp_TransformDailySales.sql"
+         ],
+         "target" : "dbo.order_items"
+      },
+      {
+         "reads" : [
+            "dbo_usp_TransformDailySales.sql"
+         ],
+         "target" : "dbo.orders"
+      },
+      {
+         "target" : "dbo.sales_daily",
+         "writes" : [
+            {
+               "file" : "dbo_usp_TransformDailySales.sql",
+               "sources" : [
+                  "dbo.customers",
+                  "dbo.order_items",
+                  "dbo.orders"
+               ]
+            }
+         ]
+      }
+   ],
+   "runInfo" : {
+      "inputFolder" : "/workspace/input",
+      "reportName" : "/workspace/output/analysis_report.xlsx",
+      "sourceTechnology" : "SQL",
+      "startTime" : "2026-06-11T16:11:18Z"
+   }
+}

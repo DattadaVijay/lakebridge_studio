@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: lb_sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=RetailDB@2024!
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./sqlserver/scripts:/docker-entrypoint-initdb.d
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "RetailDB@2024!", "-Q", "SELECT 1", "-C"]
+      interval: 10s
+      retries: 10
+      start_period: 30s
+
+  lakebridge:
+    build:
+      context: ./lakebridge
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    container_name: lb_engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./lakebridge/input:/workspace/input
+      - ./lakebridge/output:/workspace/output
+      - lakebridge-home:/root
+    working_dir: /workspace
+
+  studio:
+    build:
+      context: ./studio
+      dockerfile: Dockerfile
+    container_name: lb_studio
+    ports:
+      - "8501:8501"
+    environment:
+      - LAKEBRIDGE_API=http://lb_engine:8000
+      - SQLSERVER_HOST=lb_sqlserver
+      - SQLSERVER_USER=sa
+      - SQLSERVER_PASSWORD=RetailDB@2024!
+    volumes:
+      - ./studio:/app
+    depends_on:
+      - lakebridge
+    working_dir: /app
+
+volumes:
+  sqlserver-data:
+  lakebridge-home:
